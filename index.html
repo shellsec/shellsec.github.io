@@ -3,136 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="浏览 shellsec 的开源项目与使用指南，包括多平台软件目录、Agent Skills 索引、洛雪音乐指南和随机账号信息生成器。">
+<meta name="description" content="浏览 shellsec 的开源项目与实用工具，包括软件与 Agent Skills 目录、Windows 脚本管理、软件同步和 Wi-Fi 查询。">
 <link rel="canonical" href="https://shellsec.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="shellsec">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:url" content="https://shellsec.com/">
-<meta property="og:title" content="shellsec · 开源软件目录、Agent Skills 与使用指南">
-<meta property="og:description" content="查找软件与 Agent Skills、浏览洛雪音乐指南，或在线生成随机用户名、密码和其他账号信息。">
+<meta property="og:title" content="shellsec · 开源项目、工具与指南">
+<meta property="og:description" content="查找软件与 Agent Skills，了解 Windows 脚本管理和跨平台软件同步项目，或打开 Wi-Fi 查询等在线工具。">
 <meta name="twitter:card" content="summary">
-<title>shellsec · 开源软件目录、Agent Skills 与使用指南</title>
+<title>shellsec · 开源项目、工具与指南</title>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"shellsec","url":"https://shellsec.com/","inLanguage":"zh-CN"}
 </script>
-<style>
-:root {
-  color-scheme: light;
-  --paper: #f5f6fa;
-  --ink: #1b2340;
-  --muted: #515b75;
-  --border: #dbe0ee;
-  --navy: #20274c;
-  --accent: #ffd69a;
-  font: 16px/1.65 system-ui, "Microsoft YaHei", sans-serif;
-  color: var(--ink);
-  background: var(--paper);
-}
-* { box-sizing: border-box; }
-body { margin: 0; }
-a { color: inherit; text-underline-offset: .22em; }
-a:focus-visible, button:focus-visible, input:focus-visible {
-  outline: 3px solid #8059c3;
-  outline-offset: 4px;
-}
-.wrap { width: min(1112px, calc(100% - 64px)); margin-inline: auto; }
-.topbar, .footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.topbar { min-height: 78px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 760; text-decoration: none; }
-.brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 10px 10px 10px 3px; background: var(--navy); color: white; font: 700 16px/1 ui-monospace, monospace; }
-.nav { display: flex; flex-wrap: wrap; gap: 8px 25px; color: var(--muted); font-size: .88rem; }
-.nav a { text-decoration: none; }
-.nav a:hover { text-decoration: underline; }
-.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(25px, 6vw, 76px); align-items: center; padding: clamp(28px, 6vw, 74px); background: var(--navy); color: #f4f5ff; border-radius: 26px 26px 26px 8px; }
-h1, h2, h3, p { margin: 0; }
-h1 { font-size: clamp(2.15rem, 5vw, 4rem); line-height: 1.14; font-weight: 760; letter-spacing: -.035em; }
-.hero-copy p { color: #d9def1; margin-top: 18px; max-width: 32em; }
-.search { background: #eef0fa; color: var(--ink); padding: clamp(16px, 3vw, 27px); border-radius: 16px; }
-.search label { display: block; margin-bottom: 10px; font-weight: 740; }
-.search-row { display: flex; gap: 8px; }
-.search input { min-width: 0; flex: 1; border: 1px solid #a8b2ce; border-radius: 8px; padding: 10px 11px; background: white; color: var(--ink); font: inherit; }
-.search button { border: 0; border-radius: 8px; background: var(--accent); color: #29263a; padding: 10px 16px; font: 750 .9rem/1.4 system-ui, "Microsoft YaHei", sans-serif; cursor: pointer; }
-.search button:hover { background: #ffcb7e; }
-.quick { display: flex; flex-wrap: wrap; gap: 5px 16px; margin-top: 12px; color: #434c6d; font-size: .82rem; }
-.projects { padding-block: clamp(26px, 5vw, 48px); }
-.projects h2 { font-size: 1.4rem; margin-bottom: 15px; }
-.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.project { display: flex; flex-direction: column; min-height: 185px; padding: clamp(18px, 3vw, 30px); border: 1px solid var(--border); border-radius: 15px; background: white; }
-.music { background: #f2edfb; border-color: #e0d6ef; }
-.project h3 { font-size: clamp(1.12rem, 2.4vw, 1.38rem); line-height: 1.35; }
-.project p { color: var(--muted); margin-top: 9px; margin-bottom: 20px; }
-.project-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: auto; font-weight: 680; font-size: .88rem; }
-.footer { padding-block: 16px 25px; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
-@media (max-width: 720px) {
-  .wrap { width: calc(100% - 32px); }
-  .topbar { min-height: 64px; }
-  .hero, .project-grid { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 380px) {
-  .topbar { align-items: flex-start; flex-direction: column; gap: 5px; padding-block: 12px; }
-  .hero { padding: 22px 15px; }
-  .search button { padding-inline: 10px; }
-}
+<style>:root{--bg:#f1f3ff;--panel:#fff;--ink:#19233e;--muted:#495775;--line:#c4cdea;--accent:#294eb7;--button:#fff;--link:#2548a5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,'Microsoft YaHei',sans-serif}
+.wrap{width:min(1100px,calc(100% - 48px));margin:auto}a{color:inherit;text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0;flex-wrap:wrap}header a,footer a{display:inline-flex;align-items:center;min-height:44px}.brand{font:800 1.45rem ui-monospace,monospace;text-decoration:none}
+nav{display:flex;gap:0 1rem;flex-wrap:wrap}.hero{padding:clamp(2rem,6vw,5rem) 0}.hero h1{font-size:clamp(2.35rem,6vw,5rem);line-height:1.12;letter-spacing:-.05em;margin:0 0 1rem}h2,h3,p{margin:0}.hero p,article p{color:var(--muted)}
+form{display:flex;gap:.5rem;align-items:stretch;margin-top:1.4rem;max-width:36rem}input,button{padding:.7rem .85rem;border:1px solid var(--line);font:inherit;min-height:44px;border-radius:.25rem}input{background:var(--panel);color:var(--ink);min-width:0;flex:1}button{background:var(--accent);color:var(--button);font-weight:700;cursor:pointer}
+section h2{margin-bottom:1rem;font-size:1.5rem}.project-list{display:grid;gap:1rem}article{min-width:0}article h3{overflow-wrap:anywhere;font-size:1.28rem;line-height:1.3}article p{margin:.55rem 0 .65rem}.repo{min-height:44px;display:inline-flex;align-items:center;font-weight:700;color:var(--link)}.more{padding:2rem 0}.more a{display:inline-flex;min-height:44px;align-items:center;margin-right:1.25rem}footer{border-top:1px solid var(--line)}
+@media(max-width:680px){.wrap{width:calc(100% - 32px)}.project-list{grid-template-columns:1fr!important}article{display:block!important}.hero{padding:2rem 0}}
+.hero{padding-bottom:2.5rem}.project-list{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}article{padding:1.15rem 1.4rem;background:var(--panel);border:1px solid var(--line);border-radius:.9rem}article:first-child{grid-row:span 2;display:flex;flex-direction:column;justify-content:center;background:#dce6ff}article:first-child h3{font-size:1.65rem}.action{margin-bottom:.5rem;color:var(--link);font-weight:750}.quick{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin-top:.7rem}.quick a{display:inline-flex;min-height:44px;align-items:center}.hero .quick{color:var(--link)}
 </style>
 </head>
 <body>
-<header class="topbar wrap">
-  <a class="brand" href="/" aria-label="shellsec 首页"><span class="brand-mark" aria-hidden="true">&gt;_</span>shellsec</a>
-  <nav class="nav" aria-label="主导航">
-    <a href="/gh-release-fetch/">软件目录</a>
-    <a href="/lx-music-guide/">洛雪音乐</a>
-    <a href="/gen/">账号生成器</a>
-    <a href="/wifi/">Wi-Fi 查询</a>
-    <a href="https://github.com/shellsec">GitHub</a>
-  </nav>
+<div class="wrap">
+<header>
+<a class="brand" href="/">shellsec</a>
+<nav aria-label="主导航">
+<a href="#projects">项目</a>
+<a href="#tools">工具与指南</a>
+<a href="https://github.com/shellsec">GitHub</a>
+</nav>
 </header>
-<main class="wrap">
-  <section class="hero" aria-labelledby="headline">
-    <div class="hero-copy">
-      <h1 id="headline">开源软件与<br>Agent Skills</h1>
-      <p>按平台查找常用软件，按用途发现编程、设计和创作技能。</p>
-    </div>
-    <form class="search" action="/gh-release-fetch/search/" method="get" role="search">
-      <label for="q">搜索软件目录</label>
-      <div class="search-row">
-        <input id="q" name="q" type="search" maxlength="120" placeholder="例如 CrossDesk、录屏、PPT">
-        <button type="submit">搜索</button>
-      </div>
-      <div class="quick" aria-label="常用搜索">
-        <a href="/gh-release-fetch/catalog.html#skillsShortcut">Agent Skills 目录</a>
-        <a href="/gh-release-fetch/search/?platform=windows">Windows</a>
-        <a href="/gh-release-fetch/search/?platform=darwin">macOS</a>
-      </div>
-    </form>
-  </section>
-  <section class="projects" aria-labelledby="projects">
-    <h2 id="projects">项目与指南</h2>
-    <div class="project-grid">
-      <article class="project">
-        <h3>GH Release Fetch</h3>
-        <p>在浏览器里按平台筛选项目，查看官方发布页。用客户端批量下载、加速和断点续传。</p>
-        <div class="project-links">
-          <a href="/gh-release-fetch/catalog.html">浏览完整目录</a>
-          <a href="https://github.com/shellsec/gh-release-fetch/releases/latest">下载客户端</a>
-        </div>
-      </article>
-      <article class="project music">
-        <h3>洛雪音乐指南</h3>
-        <p>按设备查找客户端、配置音源订阅和搭建家庭播放服务。</p>
-        <div class="project-links"><a href="/lx-music-guide/">阅读使用指南</a></div>
-      </article>
-      <article class="project">
-        <h3>随机账号信息生成器</h3>
-        <p>在浏览器里一键生成随机用户名、密码、邮箱占位地址、昵称、UUID 和 PIN。</p>
-        <div class="project-links">
-          <a href="/gen/">打开生成器</a>
-          <a href="https://github.com/shellsec/gen">查看源码</a>
-        </div>
-      </article>
-    </div>
-  </section>
+<main>
+<section class="hero">
+<h1>你今天要做什么？</h1>
+<p>按任务进入项目，也可以直接搜索软件或 Agent Skills。</p>
+<form action="/gh-release-fetch/search/" method="get" role="search">
+<input type="search" name="q" maxlength="120" aria-label="搜索软件目录" placeholder="搜索软件目录">
+<button>搜索</button>
+</form>
+<p class="quick">
+<a href="/gh-release-fetch/catalog.html#skillsShortcut">Agent Skills 目录</a>
+<a href="/gh-release-fetch/search/?platform=windows">Windows 软件</a>
+<a href="/gh-release-fetch/search/?platform=darwin">macOS 软件</a>
+</p>
+</section>
+<section id="projects">
+<h2>开源项目</h2>
+<div class="project-list">
+<article>
+<div class="action">搜索和下载软件</div>
+<div>
+<h3>GH Release Fetch</h3>
+<p>按平台查找开源软件与 Agent Skills，使用客户端下载 GitHub 发布包。</p>
+<a class="repo" href="https://github.com/shellsec/gh-release-fetch">查看 GitHub 仓库 ↗</a>
+<p class="quick">
+<a href="/gh-release-fetch/catalog.html">浏览完整目录</a>
+<a href="https://github.com/shellsec/gh-release-fetch/releases/latest">下载客户端</a>
+</p>
+</div>
+</article>
+<article>
+<div class="action">连接 AI 与 Windows</div>
+<div>
+<h3>WBSM</h3>
+<p>通过 SSH/SFTP 远程管理 Windows，支持脚本调度、浏览器截图和 MCP。</p>
+<a class="repo" href="https://github.com/shellsec/wbsm">查看 GitHub 仓库 ↗</a>
+</div>
+</article>
+<article>
+<div class="action">跨平台同步软件</div>
+<div>
+<h3>SoftGitUp</h3>
+<p>跨平台同步软件，以减少上传数据为设计目标。</p>
+<a class="repo" href="https://github.com/shellsec/softgitup">查看 GitHub 仓库 ↗</a>
+</div>
+</article>
+</div>
+</section>
+<section class="more" id="tools">
+<h2>工具与指南</h2>
+<a href="/wifi/">Wi-Fi 查询</a>
+<a href="/lx-music-guide/">洛雪音乐指南</a>
+<a href="/gen/">随机账号信息生成器</a>
+<a href="/gh-release-fetch/catalog.html#skillsShortcut">Agent Skills 目录</a>
+</section>
 </main>
-<footer class="footer wrap"><span>shellsec</span><a href="https://github.com/shellsec">查看 GitHub 项目</a></footer>
+<footer>
+<span>shellsec</span>
+<a href="https://github.com/shellsec">GitHub ↗</a>
+</footer>
+</div>
 </body>
 </html>
